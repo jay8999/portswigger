@@ -17,7 +17,7 @@ in that block there is a href line that redirects the user to url/admin-a818kw i
 using that url we can access the admin panel even if we are not an admin and delete carlos.  
 
 ## Lab 4
-url
+url  
 Login using the credentials we were given wiener:peter.  
 go to url/admin  
 press f12 and find the cookies section with the 403 unauthorized error.  
@@ -26,7 +26,7 @@ go to application, cookies and then just change it to true.
 refresh the page and you can delete the user carlos.  
 
 ## Lab 5
-url
+url  
 Login using aforementioned credentials wiener:peter.  
 read the first blog on 21st century dreaming and click on carlos who is the author.  
 press f12  
@@ -37,7 +37,7 @@ the api key is:
 vvFUQcGAzRFCHsdiePqKp0zoOuovbgbt  
 
 ## Lab 6
-url
+url  
 Login using aforementioned credentials wiener:peter.  
 inspect element (f12) the password change input field.  
 change the url to url/my-account?id=administrator.  
