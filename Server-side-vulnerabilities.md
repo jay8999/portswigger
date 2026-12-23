@@ -11,7 +11,7 @@ has no requirements to view this file, and contains details about the /administr
 after viewing the robots.txt file you can change the url to url/administrator-panel and access the admin control panel which allows you to delete user carlos.  
 
 ## Lab 3
-url
+url  
 inspect the page using f12 and locate the if statement within the javascript that says if admin do such and such.  
 in that block there is a href line that redirects the user to url/admin-a818kw if they are admin.  
 using that url we can access the admin panel even if we are not an admin and delete carlos.  
