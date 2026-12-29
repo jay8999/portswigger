@@ -1,5 +1,5 @@
 # Authentication
-Authentication vulnerabilities can allow attackers to gain access to sensitive data and functionality. 
+Authentication vulnerabilities can allow attackers to gain access to sensitive data and functionality.  
 They also expose additional attack surface for further exploits.  
 Authentication is the process of verifying that a user is who they claim to be.   
 Authorization involves verifying whether a user is allowed to do something.  
