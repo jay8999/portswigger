@@ -65,7 +65,20 @@ run the attack again
 afterwards the only entry that works is arcsight:dallas  
 login and the lab is solved.  
 
-
+## Lab 8 (2FA simple bypass)
+url/login  
+enter the provided credentials:  
+wiener:peter  
+go to the email client and enter the 2fa code  
+url/my-account?id=wiener  
+now you are in and you can see the account page  
+my first idea was to just change the id to carlos after logging in  
+so i tried it  
+first logged in using carlos' credentials:  
+carlos:montoya  
+then i was on the 2fa page and instead of doing it i changed the url to:  
+url/my-account?id=carlos  
+thus the 2fa was bypassed and we are in the account, solving the lab.  
 
 
 
