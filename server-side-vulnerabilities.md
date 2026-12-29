@@ -45,6 +45,26 @@ refresh and in the html you should be able to see the password inside the value 
 log out of your account and login to administrator account using the password.  
 delete carlos.  
 
+## Lab 7
+url/login  
+put in two dummy values into the username and password fields, such as test:test.  
+then forward that to burp suite via the proxy tab  
+and when you get the post value send it to intruder within burp suite  
+open both username and password word lists  
+select the username and password fields and set them as payload positions.  
+paste the username list into payload position 1 and paste the password list into payload position 2.  
+go into settings and find the grep match section and clear the responses already there.  
+then add "Invalid username" and "Incorrect password"  
+Select pitchfork attack and then click start attack.  
+make sure the target is set to the correct url  
+after running through the list there is 1 username that returns Incorrect Password instead of Invalid username:  
+arcsight  
+now that we have that username we can brute force it using burp suite  
+change the attack to cluster bomb and remove all usernames except for arcsight  
+run the attack again  
+afterwards the only entry that works is arcsight:dallas  
+login and the lab is solved.  
+
 
 
 
