@@ -29,3 +29,25 @@
 - A minimum number of characters
 - A mixture of lower and uppercase letters
 - At least one special character
+## Attack Strategies: (Cont.):
+- While high-entropy passwords are difficult for computers alone to crack, we can use a basic knowledge of human behavior to exploit the vulnerabilities that users unwittingly introduce to this system.
+- Rather than creating a strong password with a random combination of characters, users often take a password that they can remember and try to crowbar it into fitting the password policy.
+## Example:
+- For example, if mypassword is not allowed, users may try something like Mypassword1! or Myp4$$w0rd instead.
+- In cases where the policy requires users to change their passwords on a regular basis, it is also common for users to just make minor, predictable changes to their preferred password. For example, Mypassword1! becomes Mypassword1? or Mypassword2!.
+- This knowledge of likely credentials and predictable patterns means that brute-force attacks can often be much more sophisticated, and therefore effective, than simply iterating through every possible combination of characters.
+
+# Username Enumeration
+- Username enumeration is when an attacker is able to observe changes in the website's behavior in order to identify whether a given username is valid.
+- Username enumeration typically occurs either on the login page
+## Example:
+- For example, when you enter a valid username but an incorrect password, or on registration forms when you enter a username that is already taken.
+- This greatly reduces the time and effort required to brute-force a login because the attacker is able to quickly generate a shortlist of valid usernames.
+
+
+
+
+
+
+
+
