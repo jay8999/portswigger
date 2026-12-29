@@ -59,7 +59,7 @@ Select pitchfork attack and then click start attack.
 make sure the target is set to the correct url  
 after running through the list there is 1 username that returns Incorrect Password instead of Invalid username:  
 arcsight  
-now that we have that username we can brute force it using burp suite  
+now that we have that username we run that attack again targeting only that username using burp suite  
 change the attack to cluster bomb and remove all usernames except for arcsight  
 run the attack again  
 afterwards the only entry that works is arcsight:dallas  
