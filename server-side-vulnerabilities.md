@@ -90,7 +90,7 @@ look at the response and you will find /admin/delete?username=carlos
 add this onto the http://localhost/ and send it again  
 once you turn off intercept and refresh the main page you will see carlos has been deleted  
 
-## Lab 10 ()
+## Lab 10 (Basic SSRF against another back-end system)
 url/product?productId=2 (product id doesn't matter)  
 turn on intercept on burp suite  
 click check stock on the page  
