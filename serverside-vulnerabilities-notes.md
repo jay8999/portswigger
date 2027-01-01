@@ -52,11 +52,47 @@
 - In this case, it is worth testing to see if you can directly skip to "logged-in only" pages after completing the first authentication step.
 - Occasionally, you will find that a website doesn't actually check whether or not you completed the second step before loading the page.
 
+# SSRF (Server-side request forgery)
+- Server-side request forgery is a web security vulnerability that allows an attacker to cause the server-side application to make requests to an unintended location
+- Typically, SSRF attacks might cause the server to make a connection to an internal only service within the organization's infrastructure
+- In other cases, they may be able to force the server to connect to arbitrary external systems.
+- This can lead to sensitive data being leaked such as authorization credentials
 
+## SSRF Attack Against a Server
+- In an SSRF attack against a server, the attacker causes the application to make an HTTP request back to the server that is hosting the application, via it's loopback network interface.
+- This usually involves supplying an URL with a hostname like 127.0.0.1 (a reserved IP address that points to the loopback adapter) or localhost (a commonly used name for the same adapter).
 
+## Example
+- Imagine a shopping application that lets the user view whether an item is in stock in a particular store
+- To provide the stock information, the application must query various backend REST APIs
+- It does this by passing the URL to the relevant backend API endpoint via a frontend HTTP request
+- When a user views the stock status for an item, their browser makes the following request:
+    POST /product/stock HTTP/1.0
+    Content-Type: application/x-www-form-urlencoded
+    Content-Length: 118
+    
+    stockApi=http://stock.weliketoshop.net:8080/product/stock/check%3FproductId%3D6%26storeId%3D1
+- This causes the server to make a request to the specified URL, retrieve the stock status, and return this to the user
+- In this example, an attacker can modify the request to specify an URL local to the server:
+    POST /product/stock HTTP/1.0
+    Content-Type: application/x-www-form-urlencoded
+    Content-Length: 118
+    
+    stockApi=http://localhost/admin
+- The server fetches the contents of the /admin URL and returns it to the user.
+- An attacker can visit the /admin URL, but the administrative functionality is normally only accessible to authenticated users
+- This means an attacker won't see anything of interest
+- However, if the request to the /admin URL comes from the local machine, the normal access controls are bypassed
+- The application grants full access to the administrative functionality, because the request appears to originate from a trusted location
 
+## Why?
+- Why do applications behave in this way, and implicitly trust requests that come from the local machine?
+- This can arise for various reasons:
 
-
-
+- The access control check might be implemented in a different component that sits in front of the application server. When a connection is made back to the server, the check is bypassed
+- For disaster recovery purposes, the application might allow administrative access without logging in, to any user coming from the local machine
+- This provides a way for an administrator to recover the system if they lose their credentials
+- This assumes that only a fully trusted user would come directly from the server
+- The administrative interface might listen on a different port number to the main application, and might not be reachable directly by users
 
 
