@@ -116,7 +116,7 @@ login with provided credentials wiener:peter
 write a php file and you can call it anything, in my case i named in avatar.php  
 inside this file i wrote:  
 
-  //<?php echo file_get_contents('/home/carlos/secret'); ?>//
+  "<?// echo file_get_contents('/home/carlos/secret'); ?>"
 
 this code simply spits out the function file_get_contents which is equivalent to read in other languages and the file path leading to the file that must be read  
 turn on intercept  
