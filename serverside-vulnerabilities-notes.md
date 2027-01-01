@@ -66,11 +66,13 @@
 - Imagine a shopping application that lets the user view whether an item is in stock in a particular store
 - To provide the stock information, the application must query various backend REST APIs
 - It does this by passing the URL to the relevant backend API endpoint via a frontend HTTP request
-- When a user views the stock status for an item, their browser makes the following request:        
+- When a user views the stock status for an item, their browser makes the following request:
+
         POST /product/stock HTTP/1.0
         Content-Type: application/x-www-form-urlencoded
         Content-Length: 118
         stockApi=http://stock.weliketoshop.net:8080/product/stock/check%3FproductId%3D6%26storeId%3D1
+
 - This causes the server to make a request to the specified URL, retrieve the stock status, and return this to the user
 - In this example, an attacker can modify the request to specify an URL local to the server:
     POST /product/stock HTTP/1.0
