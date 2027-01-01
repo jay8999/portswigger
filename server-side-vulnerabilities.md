@@ -90,6 +90,31 @@ look at the response and you will find /admin/delete?username=carlos
 add this onto the http://localhost/ and send it again  
 once you turn off intercept and refresh the main page you will see carlos has been deleted  
 
+## Lab 10 ()
+url/product?productId=2 (product id doesn't matter)  
+turn on intercept on burp suite  
+click check stock on the page  
+find the post request and send it to repeater and intruder  
+once there locate the stock api line:  
+stockApi=http%3A%2F%2F192.168.0.1%3A8080%2Fproduct%2Fstock%2Fcheck%3FproductId%3D1%26storeId%3D1  
+highlight the 1 following the 0 and set it as payload  
+then change the payload type to numbers  
+set it from 2 to 254 and choose sniper attack  
+start attack and wait for a 200 response  
+.97 returns 200 so this must be the vulnerable ip  
+change the api to http://192.168.0.97:8080/admin  
+and go to repeater and send it  
+the response will return similar information to the lab above  
+now just replace the api once more to:  
+http://192.168.0.97:8080/admin/delete?username=carlos  
+and send  
+user carlos will then be deleted and the lab is complete  
+
+
+
+
+
+
 
 
 
