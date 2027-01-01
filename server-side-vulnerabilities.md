@@ -80,7 +80,15 @@ then i was on the 2fa page and instead of doing it i changed the url to:
 url/my-account?id=carlos  
 thus the 2fa was bypassed and we are in the account, solving the lab.  
 
-
+## Lab 9 (Basic SSRF against the local server)
+url/product?productId=2 (product id doesnt matter)
+turn on intercept on burp suite  
+click check stock  
+find the post request and send it to repeater  
+in the repeater tab find the stockApi parameter and replace it with http://localhost/admin  
+look at the response and you will find /admin/delete?username=carlos  
+add this onto the http://localhost/ and send it again  
+once you turn off intercept and refresh the main page you will see carlos has been deleted  
 
 
 
