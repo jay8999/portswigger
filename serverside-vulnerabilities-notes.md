@@ -99,4 +99,50 @@
 - This assumes that only a fully trusted user would come directly from the server
 - The administrative interface might listen on a different port number to the main application, and might not be reachable directly by users
 
+# SSRF attacks against other back-end systems
+- In some cases, the application server is able to interact with backend systems that are not directly reachable by users
+- These systems often have non routable private IP addresses
+- The backend systems are normally protected by the network topology, so they often have a weaker security posture
+- In many cases, internal backend systems contain sensitive functionality that can be accessed without authentication by anyone who is able to interact with the systems
+
+## Example
+- In the previous example, imagine there is an administrative interface at the back-end URL:
+
+                        http://192.168.0.68/admin.
+
+- An attacker can submit the following request to exploit the SSRF vulnerability, and access the administrative interface:
+
+                        POST /product/stock HTTP/1.0
+                        Content-Type: application/x-www-form-urlencoded
+                        Content-Length: 118
+                        
+                        stockApi=http://192.168.0.68/admin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
