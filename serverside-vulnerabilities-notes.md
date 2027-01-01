@@ -71,15 +71,18 @@
         POST /product/stock HTTP/1.0
         Content-Type: application/x-www-form-urlencoded
         Content-Length: 118
+  
         stockApi=http://stock.weliketoshop.net:8080/product/stock/check%3FproductId%3D6%26storeId%3D1
 
 - This causes the server to make a request to the specified URL, retrieve the stock status, and return this to the user
 - In this example, an attacker can modify the request to specify an URL local to the server:
+
     POST /product/stock HTTP/1.0
     Content-Type: application/x-www-form-urlencoded
     Content-Length: 118
     
     stockApi=http://localhost/admin
+  
 - The server fetches the contents of the /admin URL and returns it to the user.
 - An attacker can visit the /admin URL, but the administrative functionality is normally only accessible to authenticated users
 - This means an attacker won't see anything of interest
