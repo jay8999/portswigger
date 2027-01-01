@@ -110,9 +110,30 @@ http://192.168.0.97:8080/admin/delete?username=carlos
 and send  
 user carlos will then be deleted and the lab is complete  
 
+## Lab 11 (Remote code execution via web shell upload)
+url/login  
+login with provided credentials wiener:peter  
+write a php file and you can call it anything, in my case i named in avatar.php  
+inside this file i wrote:  
 
+  <?php echo file_get_contents('/home/carlos/secret'); ?>
 
+this code simply spits out the function file_get_contents which is equivalent to read in other languages and the file path leading to the file that must be read  
+turn on intercept  
+upload the file under the avatar picture on the account page  
+look for a post request that sent the uploaded avatar file  
+after the file is uploaded forward the post request  
+return back to the account page  
+look for a get request that is retrieving the php file (avatar file)  
+send that get request to repeater  
+make sure you see the line near the top that should say:  
 
+  GET /files/avatars/avatar.php
+
+then send the request  
+it should return:  
+QwfouvfenPkmWS9wt8dCQ0GbfK8fTO1t  
+submit the answer and the lab is complete  
 
 
 
