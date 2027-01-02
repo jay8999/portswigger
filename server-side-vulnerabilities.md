@@ -135,6 +135,40 @@ it should return:
 QwfouvfenPkmWS9wt8dCQ0GbfK8fTO1t  
 submit the answer and the lab is complete  
 
+## Lab 12 (Web shell upload via Content-Type restriction bypass)
+url/login  
+login with provided credentials wiener:peter  
+im going to use the same webshell we used for the last lab  
+this time im naming it exploit.php  
+upload the file  
+then turn intercept on  
+and click upload  
+send the post request to repeater and click send  
+you will see that the upload fails as the file doesn't meet the requirements  
+look for Content-Type: application/octet-stream  
+change it to Content-Type: image/jpeg  
+then send it again and the upload should work  
+now that the file is uploaded, refresh the page  
+forward the get request for myaccount  
+then wait for the get request for the avatar and send it to the repeater  
+now using repeater send it and you should get this:  
+XVqfOH3G4RUb5CtBqPq0m1FiHehSuNXS  
+submit and the lab is complete  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
